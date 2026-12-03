@@ -1,40 +1,51 @@
-# Pharmacy-Dashboard
-Healthcare Analytics Governance Pack
- Pharmacy Performance Dashboard
+# Pharmacy Performance Dashboard
 
-Interactive Streamlit dashboard for the supplied **synthetic** pharmacy sales dataset.
+An interactive Streamlit dashboard for reviewing pharmacy sales trends, product mix,
+gross margin, branded/generic performance, and stock reorder priorities.
 
 ## Run locally
-1. Install Python 3.10+.
-2. Open a terminal in this folder.
-3. Run `pip install -r requirements.txt`.
-4. Run `streamlit run app.py`.
-5. Upload `pharmacy_sales_sample.csv` in the app.
 
-## Expected source fields
-Required: date, quantity, revenue or unit price, cost or unit cost.
-Recommended: product, category, brand type (branded/generic).
-Optional for stock review: current stock and reorder level.
-The app recognises common field-name variants. If your CSV uses different names,
-rename columns or extend `ALIASES` in `app.py`.
+1. Install Python 3.10 or later.
+2. Install dependencies: `pip install -r requirements.txt`.
+3. Start the dashboard: `streamlit run app.py`.
+4. Explore the included synthetic data or upload a pharmacy sales CSV.
+5. Use **Download one-page performance summary (PDF)** to export a report for the
+   currently selected filters.
+
+`pharmacy_performance_summary.pdf` is the included one-page report generated
+from the sample dataset.
+
+## Data fields
+
+Required: date, quantity, category, sales/revenue or unit price, and cost or unit
+cost. Product and brand type are recommended. For stock review, provide both
+current stock and reorder level. Common column aliases are recognized in
+`pharmacy_analytics.py`.
+
+Invalid rows (missing/unparseable dates, non-positive quantities, negative or
+missing sales/cost values, or missing categories) are identified and excluded
+from calculations. The validation panel reports source row numbers and reasons.
 
 ## KPI definitions
-- Revenue: sum of line revenue, or quantity × unit selling price.
-- Cost: sum of line cost, or quantity × unit cost.
+
+- Revenue: sum of provided line revenue, otherwise quantity × unit price.
+- Cost: sum of provided line cost, otherwise quantity × unit cost.
 - Gross profit: revenue − cost.
 - Gross margin: gross profit / revenue × 100.
-- Revenue contribution: product revenue / total revenue × 100.
-- Month-over-month growth: (current month revenue − prior month revenue) / prior month revenue × 100.
+- Product contribution: product revenue / filtered total revenue × 100.
+- Month-over-month growth: latest represented calendar month's revenue compared
+  with the previous represented calendar month.
+- Stock priority: a supplied stock quantity at or below its reorder level;
+  results are ranked by shortfall.
 
-## Governance
-- Synthetic training data only; do not add real patient or identifiable data.
-- No diagnosis, medical advice, treatment recommendations, or clinical causality claims.
-- Invalid records are flagged and excluded from KPI calculations, not silently deleted.
-- Stock priorities require reliable stock and reorder data; sales volume alone is not a stockout signal.
-- Confirm whether source revenue/cost values are per unit or per transaction before interpreting results.
+## Governance and interpretation
 
-## Submission
-Deploy the app using Streamlit Community Cloud or another approved hosting service.
-Keep the source CSV, app, README, and generated one-page summary together in one public
-or view-only project location. Do not publish private credentials or real operational data.
-
+- `pharmacy_sales_sample.csv` contains synthetic training data only. Do not upload
+  patient-identifiable or other sensitive data.
+- This dashboard is for operational analysis only; it does not provide diagnosis,
+  medical advice, treatment recommendations, or clinical causality claims.
+- Verify that source revenue/cost values are line totals or unit values as
+  expected. Provided line totals take precedence; missing line totals may be
+  derived from available unit values.
+- Stock priority depends on an accurate stock snapshot and reorder level. It is
+  not, by itself, a confirmed stockout or a purchasing recommendation.
