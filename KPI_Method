@@ -1,0 +1,9 @@
+- [ ] Confirm branded/generic labels are consistent and mutually exclusive.
+- [ ] Check whether each row is a transaction line or an aggregated record.
+- [ ] Calculate revenue, cost, gross profit, gross margin and product contribution.
+- [ ] Compare branded and generic products using both absolute totals and margin percentages.
+- [ ] Calculate growth only for comparable time periods.
+- [ ] Use stock-on-hand and reorder threshold for stock flags; validate lead times and expiry separately.
+- [ ] Document exclusions and limitations.
+
+Do not infer clinical benefit, safety, efficacy, prescribing appropriateness or causation from sales data.
